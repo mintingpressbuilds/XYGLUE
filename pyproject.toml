@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "A thinking-first agent framework built on Progressive Capture Theory"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
+authors = [
+    { name = "Luke H" },
+]
 keywords = ["agent", "framework", "thinking", "ai", "automation"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -19,6 +23,11 @@ classifiers = [
 dependencies = [
     "aiosqlite>=0.19.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/mintingpressbuilds/XYGLUE"
+Repository = "https://github.com/mintingpressbuilds/XYGLUE"
+Issues = "https://github.com/mintingpressbuilds/XYGLUE/issues"
 
 [project.optional-dependencies]
 ai = ["anthropic>=0.25.0"]
