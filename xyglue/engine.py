@@ -3,7 +3,7 @@
 import time
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any
+from typing import Any, cast
 from uuid import UUID, uuid4
 
 from xyglue.config import EngineConfig
@@ -126,10 +126,10 @@ class XyglueEngine:
     ) -> RunResult:
         run_id = uuid4()
         start = time.time()
-        run_mode = mode or self.config.mode
+        run_mode = cast(Any, mode or self.config.mode)
         run_config = EngineConfig(
             mode=run_mode,
-            divergence=divergence or self.config.divergence,
+            divergence=cast(Any, divergence or self.config.divergence),
             learning=self.config.learning,
             agent_names=self.config.agent_names,
             template_quality_threshold=self.config.template_quality_threshold,

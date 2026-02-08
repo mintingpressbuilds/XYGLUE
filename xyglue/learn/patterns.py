@@ -10,7 +10,6 @@ Manages a collection of failure-recovery patterns. Supports:
 - Lifecycle management (decay, eviction, statistics)
 """
 
-import time
 from typing import Any
 from uuid import UUID
 

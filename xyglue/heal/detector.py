@@ -10,13 +10,12 @@ Supports:
 """
 
 import re
-import time
 from typing import Any
 from uuid import UUID
 
 from xyglue.plan.models import Step
 from xyglue.execute.models import ExecutionResult
-from xyglue.heal.models import Failure, ErrorSignature, ERROR_TYPE_SEVERITY
+from xyglue.heal.models import Failure, ERROR_TYPE_SEVERITY
 
 
 class FailureDetector:
