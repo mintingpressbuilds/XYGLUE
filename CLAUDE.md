@@ -43,7 +43,7 @@ ruff check xyglue/
 ## Key Design Decisions
 
 - All imports use `xyglue.` prefix
-- Python 3.12+ required (uses `X | Y` union syntax)
+- Python 3.11+ required (uses `X | Y` union syntax in type annotations)
 - Works without API key -- every AI component has rule-based fallbacks
 - `aiosqlite` is the only required dependency; `anthropic` is optional
 - Template quality threshold is 0.95 with 2-3x validation -- non-negotiable

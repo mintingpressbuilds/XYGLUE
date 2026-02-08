@@ -1,7 +1,6 @@
 """Brief — the signal output. Shows the system's strategic reasoning."""
 
 from dataclasses import dataclass, field
-from typing import Any
 
 from xyglue.thinking.models import ThinkingResult
 from xyglue.config import EngineConfig
@@ -30,7 +29,7 @@ class Brief:
         lines = [
             f"\U0001f50d {scout} mapped benchmark: {self.benchmark_summary}",
             f"   {physicist} classified {self.habits_found} habits, {self.physics_found} physics.",
-            f"",
+            "",
             f"\u26a1 {architect} recommends Path {self.recommended_path}: {self.recommended_description}",
         ]
         for pid, summary in self.path_summaries.items():

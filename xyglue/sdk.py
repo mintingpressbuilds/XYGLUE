@@ -1,6 +1,6 @@
 """Public SDK — developer-facing API. One import. One class. One method."""
 
-from typing import Any
+from typing import Any, cast
 
 from xyglue.config import EngineConfig
 from xyglue.engine import XyglueEngine, RunResult
@@ -42,9 +42,9 @@ class Engine:
         }
 
         self.config = EngineConfig(
-            mode=mode,
-            divergence=divergence,
-            learning=learning,
+            mode=cast(Any, mode),
+            divergence=cast(Any, divergence),
+            learning=cast(Any, learning),
             agent_names=agent_names,
             **{k: v for k, v in kwargs.items() if hasattr(EngineConfig, k)},
         )
@@ -53,7 +53,7 @@ class Engine:
         ai_client = None
         if api_key:
             try:
-                import anthropic
+                import anthropic  # type: ignore[import-not-found]
 
                 ai_client = anthropic.AsyncAnthropic(api_key=api_key)
             except ImportError:

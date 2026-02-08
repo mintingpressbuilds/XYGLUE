@@ -9,10 +9,9 @@ Pipeline:
 """
 
 import json
-import time
 from typing import Any
 
-from xyglue.heal.models import Failure, Diagnosis, Fix
+from xyglue.heal.models import Failure, Diagnosis
 
 
 class Diagnoser:
@@ -350,7 +349,7 @@ Respond ONLY with valid JSON."""
             valid_types = {"retry", "modify_params", "skip", "alternative_tool", "escalate"}
             if result.get("fix_type") not in valid_types:
                 result["fix_type"] = "retry"
-            return result
+            return dict(result)
         except Exception:
             return {
                 "diagnosis": "AI diagnosis failed — using default",

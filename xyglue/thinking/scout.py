@@ -2,7 +2,6 @@
 PCT Components 01-04: Benchmark, Bandwidth, Average, Feedback Loop."""
 
 import json
-import time
 from typing import Any
 
 from xyglue.thinking.models import BenchmarkMap, BenchmarkElement
